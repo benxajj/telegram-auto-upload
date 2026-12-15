@@ -1,9 +1,17 @@
+
+name: Telegram Auto Upload
+
 on:
   workflow_dispatch:
 
 jobs:
   test:
     runs-on: ubuntu-latest
+
+    env:
+      TELEGRAM_API_ID: ${{ secrets.TELEGRAM_API_ID }}
+      TELEGRAM_API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
+      TELEGRAM_SESSION: ${{ secrets.TELEGRAM_SESSION }}
 
     steps:
       - name: Checkout Repository
@@ -15,6 +23,9 @@ jobs:
         uses: actions/setup-python@v6
         with:
           python-version: '3.12'
+
+      - name: Install Dependencies
+        run: pip install -r requirements.txt telethon
 
       - name: Run Python
         run: python main.py
